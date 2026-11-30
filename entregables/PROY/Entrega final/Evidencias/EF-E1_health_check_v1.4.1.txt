@@ -1,0 +1,20 @@
+﻿Evidencia EF-E1 · health_check.ps1 sobre la versión final desplegada (v1.4.1)
+Fecha: 2026-11-30 11:40:46
+Despliegue: C:\PiuraVigila-deploy (perfil prod, https://localhost:8443)
+
+Id    Comprobacion                               Estado Obtenido                                                       
+--    ------------                               ------ --------                                                       
+HC-01 Proceso web (/actuator/health)             PASS   {"status":"UP","groups":["db"]} HTTP 200                       
+HC-02 PostgreSQL (/actuator/health/db)           PASS   {"status":"UP"} HTTP 200                                       
+HC-03 Versión desplegada (/actuator/info)        PASS   {"git":{"branch":"05ffe9a559cedd478f79cec406c974991ab40882","co
+                                                        mmit":{"id":"05ffe9a","time":"2026-11-26T00:44:04Z"}},"build":{
+                                                        "artifact":"piuravigila","name":"PiuraVigila","time":"2026-11-2
+                                                        6T00:44:28Z","version":"1.4.1"                                 
+HC-04 Página de inicio por HTTPS                 PASS   HTTP 200                                                       
+HC-05 HTTP redirige a HTTPS                      PASS   HTTP 302 -> https://localhost:8443/                            
+HC-06 Cabecera HSTS                              PASS   Strict-Transport-Security: max-age=31536000; includeSubDomains 
+HC-07 Endpoints internos ocultos (/actuator/env) PASS   HTTP 404                                                       
+
+
+7 de 7 comprobaciones en PASS
+
