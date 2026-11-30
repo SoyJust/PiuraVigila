@@ -30,7 +30,8 @@ New-Item -ItemType Directory -Force $scripts | Out-Null
 Copy-Item "$PSScriptRoot\*.ps1" $scripts -Force
 
 foreach ($t in $tareas) {
-    $comando = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$scripts\$($t.Script)`""
+    # conhost --headless evita que la ventana de consola aparezca un instante (-WindowStyle Hidden solo la oculta después de abrirla)
+    $comando = "conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$scripts\$($t.Script)`""
     $argumentos = @("/create", "/f", "/tn", $t.Nombre, "/tr", $comando) + $t.Programa
     $salida = & schtasks.exe @argumentos 2>&1
     if ($LASTEXITCODE -eq 0) { Write-Output "Registrada: $($t.Nombre) ($($t.Programa -join ' '))" }
